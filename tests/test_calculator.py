@@ -166,8 +166,22 @@ class TestDivision:
         calc = Calculator()
         a = 5
         b = 0
-        with pytest.raises(ValueError):
+        with pytest.raises(ValueError, match="^Cannot divide by zero$"):
             calc.divide(a, b)
+
+    def test_divide_non_integer_result(self):
+        """Test division with a fractional result."""
+        # Arrange
+        calc = Calculator()
+        a = 5
+        b = 2
+        expected = 2.5
+
+        # Act
+        result = calc.divide(a, b)
+
+        # Assert
+        assert result == pytest.approx(expected)
 
 
 class TestInputValidation:
@@ -188,5 +202,25 @@ class TestInputValidation:
         calc = Calculator()
 
         # Act & Assert
-        with pytest.raises(InvalidInputException):
+        with pytest.raises(InvalidInputException, match="^Input value out of range$"):
             getattr(calc, operation)(a, b)
+
+    @pytest.mark.parametrize("operation", ["add", "subtract", "multiply", "divide"])
+    @pytest.mark.parametrize(
+        "a, b",
+        [
+            (1000000, 1),
+            (-1000000, 1),
+            (1, 1000000),
+            (1, -1000000),
+        ],
+    )
+    def test_valid_boundary(self, operation, a, b):
+        # Arrange
+        calc = Calculator()
+
+        # Act
+        getattr(calc, operation)(a, b)
+
+        # Assert
+        # No exception should be raised.
