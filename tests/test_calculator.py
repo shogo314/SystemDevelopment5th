@@ -160,3 +160,25 @@ class TestDivision:
 
         # Assert
         assert result == expected
+
+
+class TestInputValidation:
+    """Tests for input range validation."""
+
+    @pytest.mark.parametrize("operation", ["add", "subtract", "multiply", "divide"])
+    @pytest.mark.parametrize(
+        "a, b",
+        [
+            (1000001, 1),
+            (-1000001, 1),
+            (1, 1000001),
+            (1, -1000001),
+        ],
+    )
+    def test_invalid_input(self, operation, a, b):
+        # Arrange
+        calc = Calculator()
+
+        # Act & Assert
+        with pytest.raises(InvalidInputException):
+            getattr(calc, operation)(a, b)
