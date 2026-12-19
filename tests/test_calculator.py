@@ -161,6 +161,14 @@ class TestDivision:
         # Assert
         assert result == expected
 
+    def test_divide_by_zero(self):
+        """Test division by zero."""
+        calc = Calculator()
+        a = 5
+        b = 0
+        with pytest.raises(ValueError):
+            calc.divide(a, b)
+
 
 class TestInputValidation:
     """Tests for input range validation."""
